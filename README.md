@@ -1,25 +1,20 @@
-# H3 FaceRefine
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="H3 FaceRefine · 跟踪视频人脸并将精修画面贴回原位"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 跟踪视频中的目标人脸，裁出局部画面并保存坐标变换信息。可用 SAM 生成面部蒙版，按帧调整降噪强度，再将精修结果贴回原视频。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["选定目标人脸"] --> B["跟踪并裁出局部区域"] --> C["用面部蒙版精修"] --> D["按原位置贴回视频"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![选定目标人脸 → 跟踪并裁出局部区域 → 用面部蒙版精修 → 按原位置贴回视频](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.1.7**　·　**7** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-h3-facerefine-offline@1.1.7 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-h3-facerefine-offline@1.1.7 --mode local --no-deps --
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -42,6 +37,10 @@ comfy node install comfyui-h3-facerefine-offline@1.1.7 --mode local --no-deps --
 | [H3 Inject Video Latent (img2img)](docs-cn/ports-01.md#node-5) | `H3InjectVideoLatent` | 3 / 0 | `LATENT` · `STRING` |
 | [H3 Load Video + Face Select](docs-cn/ports-01.md#node-6) | `H3FaceSelect` | 6 / 12 | `IMAGE` · `AUDIO` · `H3FACEPICK` … |
 | [H3 Per-Frame Denoise](docs-cn/ports-01.md#node-7) | `H3PerFrameDenoise` | 10 / 0 | `LATENT` · `STRING` · `MODEL` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 

@@ -1,4 +1,4 @@
-# ComfyUI-H3-FaceRefine · 接线图册
+# H3 FaceRefine · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -18,15 +18,7 @@
 
 工作流标识 `H3FaceMaskSAM`　·　菜单 `MiniMax H3/Face Refine`
 
-```mermaid
-flowchart LR
-    N["H3 Face Mask (SAM)"]
-    A["crops · IMAGE<br/>sam_model · SAM_MODEL<br/>transform · H3FACEXFORM<br/>threshold · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["masks · MASK<br/>report · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Face Mask (SAM) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,17 +37,7 @@ flowchart LR
 
 工作流标识 `H3FaceStitch`　·　菜单 `MiniMax H3/Face Refine`
 
-```mermaid
-flowchart LR
-    N["H3 Face Stitch Back"]
-    A["base_images · IMAGE<br/>refined_crops · IMAGE<br/>transform · H3FACEXFORM<br/>paste_region · COMBO<br/>另有 5 项"] -->|必填| N
-    B["feather_scales_with_crop · BOOLEAN<br/>masks · MASK"] -->|可选| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Face Stitch Back · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,17 +60,7 @@ flowchart LR
 
 工作流标识 `H3FaceTrackCrop`　·　菜单 `MiniMax H3/Face Refine`
 
-```mermaid
-flowchart LR
-    N["H3 Face Track + Crop"]
-    A["images · IMAGE<br/>detector · COMBO<br/>confidence · FLOAT<br/>crop_factor · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["identity_reference · IMAGE<br/>identity_track · BOOLEAN<br/>identity_threshold · FLOAT<br/>select · COMBO<br/>另有 12 项"] -->|可选| N
-    N -->|输出| Z["crops · IMAGE<br/>transform · H3FACEXFORM<br/>preview · IMAGE<br/>report · STRING<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Face Track + Crop · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -133,15 +105,7 @@ flowchart LR
 
 工作流标识 `H3FaceTransformInfo`　·　菜单 `MiniMax H3/Face Refine`
 
-```mermaid
-flowchart LR
-    N["H3 Face Transform Info"]
-    A["transform · H3FACEXFORM<br/>max_rows · INT"] -->|必填| N
-    N -->|输出| Z["info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Face Transform Info · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -157,15 +121,7 @@ flowchart LR
 
 工作流标识 `H3InjectVideoLatent`　·　菜单 `MiniMax H3/Face Refine`
 
-```mermaid
-flowchart LR
-    N["H3 Inject Video Latent (img2img)"]
-    A["av_latent · LATENT<br/>images · IMAGE<br/>vae · VAE"] -->|必填| N
-    N -->|输出| Z["av_latent · LATENT<br/>report · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Inject Video Latent (img2img) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -181,17 +137,7 @@ flowchart LR
 
 工作流标识 `H3FaceSelect`　·　菜单 `MiniMax H3/Face Refine`
 
-```mermaid
-flowchart LR
-    N["H3 Load Video + Face Select"]
-    A["video · STRING<br/>detector · COMBO<br/>confidence · FLOAT<br/>select · COMBO<br/>另有 2 项"] -->|必填| N
-    B["cut_detection · COMBO<br/>cut_threshold · FLOAT<br/>skip_first_frames · INT<br/>frame_load_cap · INT<br/>另有 8 项"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>audio · AUDIO<br/>face_pick · H3FACEPICK<br/>preview · IMAGE<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Load Video + Face Select · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -227,15 +173,7 @@ flowchart LR
 
 工作流标识 `H3PerFrameDenoise`　·　菜单 `MiniMax H3/Face Refine`
 
-```mermaid
-flowchart LR
-    N["H3 Per-Frame Denoise"]
-    A["model · MODEL<br/>av_latent · LATENT<br/>transform · H3FACEXFORM<br/>denoise_multiplier_small_face · FLOAT<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["av_latent · LATENT<br/>report · STRING<br/>model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Per-Frame Denoise · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
